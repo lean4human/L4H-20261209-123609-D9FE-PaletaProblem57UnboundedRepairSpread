@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-123609-D9FE-PaletaProblem57UnboundedRepairSpread",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the repair-cost spread unbounded among connected fully edge-repairable graphs? Equivalently, for every integer $M\\ge 0$, does there exist a finite simple connected graph $\\Gamma$ with at least one edge and at least one perfect code such that $\\Gamma-e$ admits a perfect code for every edge $e$ and\n$$\n\\sigma_R(\\Gamma)=R_{\\max}(\\Gamma)-R_{\\min}(\\Gamma)>M?\n$$",
+          "title": "Paleta’s Problem 57 on unbounded repair-cost spread of perfect codes",
+          "value": "The spread measures how much choosing the initial perfect code can reduce the worst repair cost after one edge fails. Unboundedness asks whether this reduction can exceed every fixed budget even when every edge deletion permits a repair."
+        },
+        "zh": {
+          "statement": "在连通且完全边可修复的图中，修复代价之差是否无界？等价地，对每个非负整数 $M$，是否存在一张有限简单连通图 $\\Gamma$，至少有一条边和一个完美码，使得对每条边 $e$，图 $\\Gamma-e$ 都有完美码，并且\n$$\n\\sigma_R(\\Gamma)=R_{\\max}(\\Gamma)-R_{\\min}(\\Gamma)>M?\n$$",
+          "title": "Paleta 问题 57：完美码修复代价之差的无界性",
+          "value": "修复代价之差衡量选取初始完美码能使最坏单边修复代价减少多少。无界性问的是，即使每条边删除后都可修复，这种降幅是否仍能超过任意给定界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leonard M. Paleta"
+        ],
+        "locator": "§6, Problem 57, second clause, printed and PDF p. 19.",
+        "path": "README.md",
+        "prior_credit": "Paleta posed this question in the second clause of Problem 57. Proposition 56 gives connected examples of spread two. The fixed TrureTuring dossier records a solution using a connected quartic family with attained repair budgets 2 and 2k.",
+        "revision": "ce4d01b3844d4218d80582a44d6bbb7697184f13",
+        "sha256": "1df6668318294cfa406bcec5a36999dfc653e19ea05e2a3bf46e519e99f72efe"
+      },
+      "state": "preparing",
+      "target_digest": "32bc7c215100eae23e2c9de7272628c88d39918c9c93d0d1d734743ad96cae44"
+    }
+  }
 }
