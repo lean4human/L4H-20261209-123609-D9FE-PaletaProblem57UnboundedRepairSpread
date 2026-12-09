@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "M = 0 is included, while the nonempty edge set excludes empty and one-vertex graphs from the witnesses.",
+      "clause": "finite-connected-witnesses",
+      "conclusion": "All four conjuncts restrict the graph whose finite spread must exceed the bound in the final conjunct.",
+      "definitions": "Fintype supplies a finite vertex set, SimpleGraph is undirected and loopless, and the edge subtype ranges over present unordered edges.",
+      "dependencies": "Any finite simple graph can be relabelled on Fin n, so choosing a witness vertex type in Type covers the source existence claim.",
+      "hypotheses": "The same witness graph must satisfy connectivity, a nonempty edge set, an initial perfect code, and full edge-repairability.",
+      "nonvacuity": "The explicit initial code prevents empty extrema over initial codes, and the full repairability clause supplies a code after each deletion.",
+      "quantifiers": "There is a graph for each natural bound M, and every edge of that graph has a repair code which may depend on the edge.",
+      "scope_and_credit": "The finite graph and repair hypotheses come from Paleta’s introduction on pages 1–2 and are applied to the second clause on page 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A code vertex covers itself via c = v, including when a deletion leaves the vertex isolated.",
+      "clause": "perfect-codes",
+      "conclusion": "The unique witness condition is equivalent to the closed neighborhood intersecting the code in a singleton.",
+      "definitions": "The disjunction c = v or G.Adj v c is exactly membership in the closed neighborhood of v in the undirected simple graph.",
+      "dependencies": "The same Lean predicate is used for initial and repair codes, with the adjacency relation changed by deletion in the repair case.",
+      "hypotheses": "The code is a subset of the graph’s vertex type, whether the graph is the original graph or the graph after removing an edge.",
+      "nonvacuity": "The target separately requires codes for the original graph and every deleted graph, so these instances of the predicate have witnesses.",
+      "quantifiers": "For every vertex v there is exactly one vertex c satisfying the conjunction of code membership and closed-neighborhood membership.",
+      "scope_and_credit": "This is the definition of a perfect code or efficient dominating set in Paleta’s introduction on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If no D is a perfect code after deletion, the infimum is top in extended naturals, implementing the empty minimum infinity.",
+      "clause": "single-edge-repair-cost",
+      "conclusion": "The infimum in extended naturals equals the minimum membership-change cost whenever a repair exists.",
+      "definitions": "The deletion removes the singleton unordered edge on the same vertex type, and the summand is the cardinality of the symmetric difference.",
+      "dependencies": "SimpleGraph.deleteEdges represents the one-edge deletion, and Set.ncard counts the changed vertices on the finite vertex type.",
+      "hypotheses": "Callers consider actual edges and initial perfect codes. The vertex type for a target witness is finite, so ncard represents an ordinary size.",
+      "nonvacuity": "For every edge of a target witness there is an admissible D, and each symmetric difference has at most the number of vertices.",
+      "quantifiers": "For a fixed original code C and failed edge e, the infimum ranges over each possible repair code D of that deleted graph.",
+      "scope_and_credit": "Paleta defines this cost on page 2 as the endpoint symmetric difference between the original code and a repair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each extremum is attained because its indexed family is finite and nonempty. There is no empty maximum in the witness graphs.",
+      "clause": "worst-cost-and-extrema",
+      "conclusion": "The iterated extrema have the order min over repairs, max over edges, and then min or max over initial codes as in the paper.",
+      "definitions": "worstCost is the largest edge repair cost for C, and minWorstCost and maxWorstCost are respectively the smallest and largest such worst costs.",
+      "dependencies": "Finiteness bounds every edge cost by the order of the graph, giving finite budgets as in Proposition 13 on page 6.",
+      "hypotheses": "The witness furnishes both a nonempty edge set and a nonempty initial-code family, and every failed edge has a finite repair.",
+      "nonvacuity": "The two budgets are defined from the same graph and the same nonempty family of codes, so the minimum is at most the maximum.",
+      "quantifiers": "The inner supremum ranges over failed edges with C held fixed, while the outer infimum and supremum range over all original perfect codes.",
+      "scope_and_credit": "Paleta defines the two extrema on page 2 and uses them in Definition 20 on page 10 to define the spread.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two budgets coincide their difference is zero, so even the M = 0 requirement rules out such a graph as a witness.",
+      "clause": "strictly-unbounded-spread",
+      "conclusion": "With finite extended-natural budgets, adding the minimum to M gives a strict inequality exactly when M is less than the difference of the budgets.",
+      "definitions": "The spread is the maximum worst-edge budget minus the minimum worst-edge budget on that graph.",
+      "dependencies": "The inequality uses the previously defined min and max over initial codes and canonical addition and order on finite values of extended naturals.",
+      "hypotheses": "Both extremal costs are finite by full repairability and the finite graph, and the maximum is at least the minimum.",
+      "nonvacuity": "The explicit repair and original-code witnesses prevent an infinite or empty extremum from satisfying the strict-inequality conjunct.",
+      "quantifiers": "For each M in the natural numbers the chosen graph must have spread strictly greater than M. Natural bounds are cofinal among real bounds.",
+      "scope_and_credit": "Paleta asks this unboundedness question in Problem 57’s second clause. Proposition 56 supplies spread-two examples and the dossier credits the quartic witnesses to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6433023cb90dd65758edaf6c10b690ccc4ec56a1eef60772813a4a39d5dc8b5",
+  "repository": "lean4human/L4H-20261209-123609-D9FE-PaletaProblem57UnboundedRepairSpread",
+  "reviewer_operation": "site-review-gZCWerpgyHKg57V6PBuaUgsfwIV2EDCWTvRjQOpU8Uo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paleta’s Problem 57 on page 19 contains two independent questions. The frozen manuscript selects the second question, on unbounded repair-cost spread. Pages 1–2 supply the finite simple graph, perfect-code and single-edge deletion conventions. The target preserves connectedness, an edge, an initial code and a repair after every deletion. It computes the two budgets with the same order of extrema and, using the finiteness in Proposition 13 and the spread in Definition 20, expresses the strict difference bound for every natural M. Paleta proposed this question in the cited version. The dossier’s later affirmative construction has separate TrureTuring attribution.",
+  "source_digest": "1df6668318294cfa406bcec5a36999dfc653e19ea05e2a3bf46e519e99f72efe",
+  "target_id": "proposition"
+}
