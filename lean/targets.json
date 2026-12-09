@@ -24,6 +24,30 @@
           "value": "修复代价之差衡量选取初始完美码能使最坏单边修复代价减少多少。无界性问的是，即使每条边删除后都可修复，这种降幅是否仍能超过任意给定界。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict bound includes M = 0, so equal budgets cannot witness it. Requiring an edge excludes empty and one-vertex graphs. A code vertex can cover itself after an edge deletion even if it becomes isolated. The empty minimum is infinity, represented by top in extended naturals.",
+        "correspondence": {
+          "conclusion": "The maximum worst-edge repair budget minus the minimum is strictly greater than M. The target expresses this as Paleta57.minWorstCost G + (M : ℕ∞) < Paleta57.maxWorstCost G.",
+          "correspondence": "The extrema are taken in the order minimum over repairs, maximum over edges, then minimum or maximum over initial codes. In the finite fully edge-repairable witness, each budget is finite and the smallest is at most the largest. The additive strict inequality is therefore equivalent to the source difference bound. Natural bounds are cofinal among real bounds.",
+          "definitions": "Paleta57.IsPerfectCode expresses exactly one code vertex in every closed neighborhood. Paleta57.edgeCost removes a singleton edge on the same vertex set and takes the minimum symmetric-difference cardinality over repair codes. Paleta57.worstCost maximizes over actual edges for a fixed initial code. Paleta57.minWorstCost and Paleta57.maxWorstCost take the minimum and maximum of that worst cost over all initial perfect codes.",
+          "hypotheses": "For each natural bound M, the same witness is a finite simple connected graph with a nonempty edge set and an initial perfect code. For each edge of that graph, the graph after deleting it has a perfect code, which may depend on the edge.",
+          "reviewer": "site-review-gZCWerpgyHKg57V6PBuaUgsfwIV2EDCWTvRjQOpU8Uo",
+          "scope": "This target covers the second clause of Paleta’s Problem 57. The first clause is a separate characterization question for connected graphs with equal finite budgets. The dossier and fixed Blueprint record the TrureTuring construction for the second clause.",
+          "source_statement": "Leonard M. Paleta, Maximum Edge Repair Costs of Perfect Codes, arXiv:2611.41121v1, §6, Problem 57, second clause, printed and PDF p. 19.\n\nIs the repair-cost spread unbounded among connected fully edge-repairable graphs? Equivalently, for every integer $M\\ge 0$, does there exist a finite simple connected graph $\\Gamma$ with at least one edge and at least one perfect code such that $\\Gamma-e$ admits a perfect code for every edge $e$ and\n$$\n\\sigma_R(\\Gamma)=R_{\\max}(\\Gamma)-R_{\\min}(\\Gamma)>M?\n$$"
+        },
+        "dependencies": "The graph and repair conventions are from §1, pp. 1–2. Proposition 13 (p. 6) relates full edge-repairability to finite worst repair costs, and Definition 20 (p. 10) defines the spread. The Lean target imports Mathlib graph connectivity, edge deletion, the extended-natural lattice and set cardinality.",
+        "domains": "The bound M is a natural number, corresponding to a nonnegative integer in the manuscript. The graph is a SimpleGraph on a finite vertex type V in Type. Any finite graph can be relabelled on Fin n. Initial and repair codes are subsets of the same V, failed edges range over G.edgeSet, and repair costs are represented in extended naturals.",
+        "evidence": {
+          "audit_sha256": "e657800f9faef5b779dac1d4a37751c64a5c7720ddd1376396154b4214203be3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6433023cb90dd65758edaf6c10b690ccc4ec56a1eef60772813a4a39d5dc8b5"
+        },
+        "nonvacuity": "The edge set and initial-code family are nonempty. Every edge deletion has a repair code. Each symmetric difference is bounded in size by the number of vertices, so the relevant extrema are attained in nonempty finite families and both budgets are finite.",
+        "preparer": "site-publication-ce4d01b3844d4218d80582a44d6bbb7697184f13",
+        "reviewer": "site-review-gZCWerpgyHKg57V6PBuaUgsfwIV2EDCWTvRjQOpU8Uo",
+        "source_sha256": "1df6668318294cfa406bcec5a36999dfc653e19ea05e2a3bf46e519e99f72efe",
+        "target_digest": "32bc7c215100eae23e2c9de7272628c88d39918c9c93d0d1d734743ad96cae44"
+      },
       "source": {
         "authors": [
           "Leonard M. Paleta"
@@ -34,7 +58,7 @@
         "revision": "ce4d01b3844d4218d80582a44d6bbb7697184f13",
         "sha256": "1df6668318294cfa406bcec5a36999dfc653e19ea05e2a3bf46e519e99f72efe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "32bc7c215100eae23e2c9de7272628c88d39918c9c93d0d1d734743ad96cae44"
     }
   }
