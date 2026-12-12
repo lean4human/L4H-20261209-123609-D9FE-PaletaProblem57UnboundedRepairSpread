@@ -8,17 +8,13 @@ open scoped symmDiff
 open D5.S3.Combinatorics.CayleySumCodes
 open D5.S3.Combinatorics.Graph.Domination
 
-section
-
-variable {V : Type}
-
-private theorem perfectCode_iff (G : SimpleGraph V) (C : Set V) :
+private theorem perfectCode_iff {V : Type} (G : SimpleGraph V) (C : Set V) :
     PerfectCodeTransversal.IsPerfectCode G C ↔ Paleta57.IsPerfectCode G C := by
   unfold PerfectCodeTransversal.IsPerfectCode Paleta57.IsPerfectCode
   exact forall_congr' fun _ => existsUnique_congr fun _ =>
     and_congr Iff.rfl (or_congr eq_comm Iff.rfl)
 
-private theorem edge_endpoints (G : SimpleGraph V) (e : G.edgeSet) :
+private theorem edge_endpoints {V : Type} (G : SimpleGraph V) (e : G.edgeSet) :
     ∃ u v, G.Adj u v ∧ s(u, v) = e.val := by
   obtain ⟨⟨u, v⟩, he⟩ := Sym2.mk_surjective e.val
   change s(u, v) = e.val at he
@@ -26,7 +22,7 @@ private theorem edge_endpoints (G : SimpleGraph V) (e : G.edgeSet) :
     simpa only [he] using e.property
   exact ⟨u, v, SimpleGraph.mem_edgeSet.mp hmem, he⟩
 
-private theorem repairCost_exists [DecidableEq V] {G : SimpleGraph V}
+private theorem repairCost_exists {V : Type} [DecidableEq V] {G : SimpleGraph V}
     (hrepair : Paleta.FullyRepairable G) (D : Finset V) {u v : V} (huv : G.Adj u v) :
     ∃ n, Paleta.RepairCost G D u v n := by
   classical
@@ -38,7 +34,7 @@ private theorem repairCost_exists [DecidableEq V] {G : SimpleGraph V}
     exact ⟨(D ∆ E).card, E, hE, rfl⟩
   exact ⟨Nat.find hcost, Nat.find_spec hcost, fun _ hn => Nat.find_min' hcost hn⟩
 
-private theorem edgeCost_eq [Finite V] [DecidableEq V] {G : SimpleGraph V}
+private theorem edgeCost_eq {V : Type} [Finite V] [DecidableEq V] {G : SimpleGraph V}
     {D : Finset V} {u v : V} {n : ℕ} (h : Paleta.RepairCost G D u v n) :
     Paleta57.edgeCost G (D : Set V) (s(u, v)) = (n : ℕ∞) := by
   unfold Paleta57.edgeCost
@@ -55,7 +51,7 @@ private theorem edgeCost_eq [Finite V] [DecidableEq V] {G : SimpleGraph V}
     rw [← Finset.coe_symmDiff, Set.ncard_coe_finset]
     exact ENat.natCast_le_natCast.mpr (h.2 ⟨E, (perfectCode_iff _ _).mpr hC, rfl⟩)
 
-private theorem worstCost_eq [Finite V] [DecidableEq V] {G : SimpleGraph V}
+private theorem worstCost_eq {V : Type} [Finite V] [DecidableEq V] {G : SimpleGraph V}
     (hrepair : Paleta.FullyRepairable G) {D : Finset V} {r : ℕ} (h : Paleta.CodeWorst G D r) :
     Paleta57.worstCost G (D : Set V) = (r : ℕ∞) := by
   unfold Paleta57.worstCost
@@ -72,7 +68,7 @@ private theorem worstCost_eq [Finite V] [DecidableEq V] {G : SimpleGraph V}
 
 -- The existence of a worst repair cost for every initial code lets the
 -- upstream extrema bound all the set-indexed costs.
-private theorem codeWorst_exists [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+private theorem codeWorst_exists {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     (hrepair : Paleta.FullyRepairable G) (hedge : ∃ u v, G.Adj u v) (D : Finset V) :
     ∃ r, Paleta.CodeWorst G D r := by
   classical
@@ -92,7 +88,7 @@ private theorem codeWorst_exists [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     exact Nat.le_findGreatest (P := fun m => m ∈ costs) (hbound m hm) hm
   exact ⟨r, hr⟩
 
-private theorem extrema_eq [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+private theorem extrema_eq {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     (hrepair : Paleta.FullyRepairable G) (hedge : ∃ u v, G.Adj u v) {lo hi : ℕ}
     (h : Paleta.RepairExtrema G lo hi) :
     Paleta57.minWorstCost G = (lo : ℕ∞) ∧ Paleta57.maxWorstCost G = (hi : ℕ∞) := by
@@ -137,5 +133,3 @@ theorem wishpool_solution : wishpool_target_prop := by
   · obtain ⟨hlo, hhi⟩ := extrema_eq hrepair hedge hextrema
     rw [hlo, hhi, ← ENat.natCast_add, ENat.natCast_lt_natCast]
     omega
-
-end
